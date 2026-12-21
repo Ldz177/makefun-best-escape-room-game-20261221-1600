@@ -1,3 +1,26 @@
+// MIRRORLIGHT — our entry for make.fun "Make the best escape room game"
+// (best-escape-room-game-20261221-1600). A first-person escape room built as
+// plain static files under game/ (no library, no network): you wake in a
+// locked room and escape by reading the light — mirrors, beams and the
+// shadows they cast are the puzzle language, not keys hidden in drawers.
+// This file, main.ts, is only the hand-in step for that entry; it contains
+// no gameplay. The game itself lives entirely in game/index.html and its
+// ES modules, and the cover/screenshots live in screenshots/.
+//
+// What main.ts hands in: it copies game/ and screenshots/ from beside this
+// file into the output directory (/output in the grader's container) and
+// then writes dossier.json there via the vendored buildDossier() from
+// vendor/makefun-game.ts, under the scorer's caps declared below. If
+// buildDossier refuses the entry, main.ts prints every refusal it can find
+// (each path with the cap it is over) and exits non-zero, so a local run
+// is where you read the problem before submitting.
+//
+// Running it locally (Node 22, standard library only):
+//   Play MIRRORLIGHT:  node serve.ts        then open http://localhost:8080
+//   Hand-in dry run:   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// MAKEFUN_OUTPUT_DIR stands in for /output outside the grader; a good dry
+// run leaves out/game/, out/screenshots/ and out/dossier.json behind.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
